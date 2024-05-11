@@ -11,6 +11,8 @@ import org.springframework.security.authentication.UsernamePasswordAuthenticatio
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+
 @Service
 @AllArgsConstructor
 public class AuthenticationService {
@@ -41,9 +43,21 @@ public class AuthenticationService {
         User user = userRepository.findByUsername(request.getUsername()).orElseThrow();
         String token = jwtService.generateToken(user);
 
+        revokeAllTokensByUser(user);
+
         saveUserToken(token, user);
 
         return new AuthenticationResponse(token);
+    }
+
+    private void revokeAllTokensByUser(User user) {
+        List<Token> validTokenListByUser = tokenRepository.findAllTokensByUser(user.getId());
+        if (!validTokenListByUser.isEmpty()) {
+            for (Token tokenEntity : validTokenListByUser) {
+                tokenEntity.setLoggedOut(true);
+            }
+        }
+        tokenRepository.saveAll(validTokenListByUser);
     }
 
     private void saveUserToken(String token, User user) {

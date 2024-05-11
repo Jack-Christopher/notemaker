@@ -11,8 +11,7 @@ public interface TokenRepository extends JpaRepository<Token, Long> {
     Optional<Token> findByToken(String token);
 
     @Query("""
-            SELECT t
-            FROM Token t
+            SELECT t FROM Token t
             inner join User u on t.user.id = u.id
             WHERE t.user.id = :userId and t.loggedOut = false
             """)
