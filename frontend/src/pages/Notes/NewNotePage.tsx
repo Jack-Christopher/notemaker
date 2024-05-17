@@ -35,6 +35,7 @@ const NewNotePage = () => {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
+            "Authorization": `Bearer ${localStorage.getItem("NM_token")}`,
           },
           body: JSON.stringify(newNote),
         }

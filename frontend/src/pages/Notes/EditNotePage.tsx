@@ -45,7 +45,13 @@ const EditNotePage = () => {
     const fetchNote = async () => {
       try {
         const response = await fetch(
-          `${import.meta.env.VITE_BACKEND_URL}/notes/get/${id}`
+          `${import.meta.env.VITE_BACKEND_URL}/notes/get/${id}`, {
+            method: "GET",
+            headers: {
+              "Content-Type": "application/json",
+              "Authorization": "Bearer " + localStorage.getItem("NM_token"),
+            },
+          }
         );
         const data = await response.json();
         console.log(data);
@@ -62,7 +68,13 @@ const EditNotePage = () => {
     const fetchTags = async () => {
       try {
         const response = await fetch(
-          `${import.meta.env.VITE_BACKEND_URL}/tags/getAll`
+          `${import.meta.env.VITE_BACKEND_URL}/tags/getAll`, {
+            method: "GET",
+            headers: {
+              "Content-Type": "application/json",
+              "Authorization": "Bearer " + localStorage.getItem("NM_token"),
+            }
+          }
         );
         const data = await response.json();
         setAllTags(data);
@@ -95,6 +107,7 @@ const EditNotePage = () => {
           method: "PUT",
           headers: {
             "Content-Type": "application/json",
+            "Authorization": "Bearer " + localStorage.getItem("NM_token"),
           },
           body: JSON.stringify(newNote),
         }
@@ -110,6 +123,7 @@ const EditNotePage = () => {
           method: "PUT",
           headers: {
             "Content-Type": "application/json",
+            "Authorization": "Bearer " + localStorage.getItem("NM_token"),
           },
           body: JSON.stringify(tagIds),
         }

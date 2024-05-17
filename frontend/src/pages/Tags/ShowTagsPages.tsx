@@ -31,7 +31,13 @@ const ShowTagsPages = () => {
   const fetchTags = async () => {
     try {
       const response = await fetch(
-        `${import.meta.env.VITE_BACKEND_URL}/tags/getAll`
+        `${import.meta.env.VITE_BACKEND_URL}/tags/getAll` ,{
+          method: "GET",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: "Bearer " + localStorage.getItem("NM_token"),
+          },
+        }
       );
       const data = await response.json();
       setTags(data);
@@ -45,6 +51,10 @@ const ShowTagsPages = () => {
       `${import.meta.env.VITE_BACKEND_URL}/tags/delete/${tagId}`,
       {
         method: "DELETE",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: "Bearer " + localStorage.getItem("NM_token"),
+        },
       }
     );
     const data = await response.json();

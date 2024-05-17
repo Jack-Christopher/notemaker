@@ -16,7 +16,13 @@ const EditTagPage = () => {
     const fetchTag = async () => {
       try {
         const response = await fetch(
-          `${import.meta.env.VITE_BACKEND_URL}/tags/get/${id}`
+          `${import.meta.env.VITE_BACKEND_URL}/tags/get/${id}`, {
+            method: "GET",
+            headers: {
+              "Content-Type": "application/json",
+              "Authorization": "Bearer " + localStorage.getItem("NM_token"),
+            }
+          }
         );
         const data = await response.json();
         console.log(data);
@@ -48,6 +54,7 @@ const EditTagPage = () => {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
+            "Authorization": "Bearer " + localStorage.getItem("NM_token"),
           },
           body: JSON.stringify(newTag),
         }
