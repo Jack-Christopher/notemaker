@@ -1,0 +1,43 @@
+# Use a base image with Java and Maven
+FROM openjdk:23-slim-bullseye AS buil
+
+# Set the working directory inside the container
+WORKDIR /app
+
+# Copy the project files to the container
+COPY mvnw .
+COPY .mvn .mvn
+COPY pom.xml .
+
+RUN ./mvnw dependency:go-offline -B
+
+COPY src src
+
+# Package the application
+RUN ./mvnw package -DskipTests
+RUN mkdir -p target/dependency && (cd target/dependency; jar -xf ../*.jar)
+
+
+
+
+FROM openjdk:23-slim-bullseye AS build
+
+ARG DEPENDENCY=/app/target/dependency
+
+# Copy project dependencies from the build stage
+COPY --from=buil ${DEPENDENCY}/BOOT-INF/lib /app/lib
+COPY --from=buil ${DEPENDENCY}/META-INF /app/META-INF
+COPY --from=buil ${DEPENDENCY}/BOOT-INF/classes /app
+
+
+# Expose the port the Spring Boot application will listen on
+EXPOSE 8080
+
+
+# Run the Spring Boot application
+ENTRYPOINT ["java","-cp","app:app/lib/*","com.jc.notemaker.NotemakerApplication"]
+
+
+
+
+
