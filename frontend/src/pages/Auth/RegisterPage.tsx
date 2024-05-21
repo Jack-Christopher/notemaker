@@ -2,14 +2,13 @@ import HowToRegIcon from "@mui/icons-material/HowToReg";
 import { useEffect, useState } from "react";
 
 import { isAuthenticated } from "../../utils/auth";
-import { RollerShades } from "@mui/icons-material";
 
 const RegisterPage = () => {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [message, setMessage] = useState("");
 
-  const handleRegister = async (e: React.FormEvent<HTMLFormElement>) => {
+  const handleRegister = async (e: any) => {
     e.preventDefault();
     console.log({ username, password });
     try {

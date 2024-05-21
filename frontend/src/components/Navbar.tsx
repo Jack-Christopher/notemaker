@@ -9,19 +9,17 @@ import { isAuthenticated } from "../utils/auth";
 const Navbar = () => {
   const [isAuth, setisAuth] = useState(false);
   const [anchorEl1, setAnchorEl1] =
-    useState<MouseEvent<HTMLButtonElement>>(null);
-  const [anchorEl2, setAnchorEl2] =
-    useState<MouseEvent<HTMLButtonElement>>(null);
-  const [authAnchorEl, setAuthAnchorEl] =
-    useState<MouseEvent<HTMLButtonElement>>(null);
+    useState<Element>(null);
+  const [anchorEl2, setAnchorEl2] = useState<Element>(null);
+  const [authAnchorEl, setAuthAnchorEl] = useState<Element>(null);
 
 
 
-  const handleMenu1Click = (event: MouseEvent<HTMLButtonElement>) => {
+  const handleMenu1Click = (event: any) => {
     setAnchorEl1(event.currentTarget);
   };
 
-  const handleMenu2Click = (event: MouseEvent<HTMLButtonElement>) => {
+  const handleMenu2Click = (event: any) => {
     setAnchorEl2(event.currentTarget);
   };
 

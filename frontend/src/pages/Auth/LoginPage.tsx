@@ -2,13 +2,15 @@ import LoginIcon from "@mui/icons-material/Login";
 import { useEffect, useState } from "react";
 
 import { isAuthenticated } from "../../utils/auth";
+import { Alert } from "@mui/material";
+import CheckIcon from "@mui/icons-material/Check";
 
 const LoginPage = () => {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [message, setMessage] = useState("");
 
-  const handleLogin = async(e: React.FormEvent<HTMLFormElement>) => {
+  const handleLogin = async (e: any) => {
     e.preventDefault();
     console.log({ username, password });
     try {
@@ -26,11 +28,11 @@ const LoginPage = () => {
         const data = await response.json();
         const token = data.token;
         console.log(data);
-        localStorage
-          .setItem("NM_token", token);
+        localStorage.setItem("NM_token", token);
         window.location.href = "/notes";
       } else {
         setMessage("Credenciales incorrectas");
+        setTimeout(() => setMessage(null), 3000);
       }
     } catch (error) {
       console.error(error);
@@ -65,6 +67,15 @@ const LoginPage = () => {
       </div>
 
       <div className="mt-10 sm:mx-auto sm:w-full sm:max-w-sm">
+        {message && (
+          <Alert
+            icon={<CheckIcon fontSize="inherit" />}
+            severity="success"
+            className="w-1/2 mx-auto my-4"
+          >
+            {message}
+          </Alert>
+        )}
         <form className="space-y-6" action="#" method="POST">
           <div>
             <label

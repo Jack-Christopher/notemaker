@@ -41,6 +41,7 @@ const EditTagPage = () => {
     e.preventDefault();
 
     const newTag = {
+      id: id,
       name: tagName,
       color: tagColor,
     };
@@ -51,7 +52,7 @@ const EditTagPage = () => {
       const response = await fetch(
         `${import.meta.env.VITE_BACKEND_URL}/tags/update`,
         {
-          method: "POST",
+          method: "PUT",
           headers: {
             "Content-Type": "application/json",
             "Authorization": "Bearer " + localStorage.getItem("NM_token"),
