@@ -1,0 +1,52 @@
+services:
+  db:
+    image: mysql:8.0.37-debian
+    cap_add:
+      - SYS_NICE
+    restart: always
+    environment:
+      MYSQL_DATABASE: notemaker
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_USER: root
+      MYSQL_PASSWORD: root
+
+    ports:
+      - '3306:3306'
+    volumes:
+      - db:/var/lib/mysql
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql
+
+
+  backend:
+    build:
+      context: ./backend 
+      dockerfile: Dockerfile.backend
+    ports:
+      - "8080:8080"
+    environment:
+      DB_URL: jdbc:mysql://mysql-db/note_maker
+      DB_USERNAME: root
+      DB_PASSWORD: root
+      DB_DRIVER: com.mysql.cj.jdbc.Driver
+    depends_on:
+      - db
+
+  
+  frontend:
+    build: 
+      context: ./frontend
+      dockerfile: Dockerfile.frontend
+      target: production
+    ports:
+      - 5173:5173
+
+
+      
+    depends_on:
+      - backend
+      - db
+
+
+volumes:
+  db:
+    driver: local
