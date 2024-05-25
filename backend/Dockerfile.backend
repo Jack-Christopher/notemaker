@@ -9,6 +9,10 @@ COPY mvnw .
 COPY .mvn .mvn
 COPY pom.xml .
 
+RUN apt-get update && apt-get install -y maven
+RUN mvn -e clean verify
+
+
 # Make the mvnw script executable
 RUN chmod +x ./mvnw
 
