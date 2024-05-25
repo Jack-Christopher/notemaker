@@ -1,7 +1,7 @@
 # Use a base image with Node.js for building the frontend
 FROM node:20.11.1-alpine3.19 AS development
 
-ENV VITE_BACKEND_URL=http://localhost:8080/api/v1
+ENV VITE_BACKEND_URL=http://35.190.185.108:8080/api/v1
 
 # Set the working directory inside the container
 WORKDIR /usr/src/app
